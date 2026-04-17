@@ -1,0 +1,66 @@
+# ============================================================
+# RAG PROJECT CONFIGURATION FILE
+# ------------------------------------------------------------
+# This configuration file stores parameters used across the
+# Retrieval-Augmented Generation (RAG) pipeline.
+#
+# It includes:
+#   1. Qdrant Vector Database configuration
+#   2. Ollama LLM and embedding model configuration
+#
+# Keeping these values in YAML helps maintain separation
+# between configuration and application logic.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Qdrant Vector Database Configuration
+# ------------------------------------------------------------
+# Qdrant is used to store vector embeddings generated from
+# document chunks. These vectors enable semantic similarity
+# search during the retrieval phase of the RAG pipeline.
+# ------------------------------------------------------------
+qdrant:
+
+  # Host address where the Qdrant server is running.
+  # Use "localhost" when running locally.
+  host: "localhost"
+
+  # Port number used by Qdrant HTTP API.
+  # Default Qdrant port is 6333 but may change depending
+  # on Docker or custom deployments.
+  port: 6335
+
+  # Name of the vector collection where embeddings
+  # of HR policy documents will be stored.
+  collection_name: "hr_policy_collection_demo"
+
+  # Dimension size of embedding vectors.
+  # Must match the embedding model output dimension.
+  # Example: nomic-embed-text → 768 dimensions.
+  vector_size: 768
+
+
+# ------------------------------------------------------------
+# Ollama Model Configuration
+# ------------------------------------------------------------
+# Ollama is used to run both the Large Language Model (LLM)
+# and the embedding model locally.
+#
+# LLM → Generates answers
+# Embedding Model → Converts text to vectors
+# ------------------------------------------------------------
+ollama:
+
+  # Large Language Model used for generating responses
+  # during the RAG question answering stage.
+  #
+  # Example:
+  # llama3.2:3b → Lightweight and efficient local LLM.
+  llm_model: "llama3.2:3b"
+
+  # Embedding model used to convert text chunks into
+  # numerical vector representations.
+  #
+  # This model must match the vector_size defined above.
+  embedding_model: "nomic-embed-text"
